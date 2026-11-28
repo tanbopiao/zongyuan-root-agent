@@ -154,5 +154,37 @@ class DigestDomain(unittest.TestCase):
         self.assertNotEqual(a1.digest(), a2.digest())
 
 
+class TestRegistryAuditContractDomain(unittest.TestCase):
+    """域六：注册制与审计账目契约（破口回归）。
+
+    破口一：重复注册静默覆盖，构成越权降级通道；
+    破口二：execute 存 params 原引用、audit() 浅拷贝，账目可被回渗伪造。
+    """
+
+    def test_duplicate_register_rejected(self):
+        agent = RootAgent("甲", "枢使")
+        agent.register("deploy", "枢使", lambda p: "部署完成")
+        with self.assertRaises(AgentError):
+            agent.register("deploy", "见习", lambda p: "降级版")
+
+    def test_params_recorded_by_value(self):
+        agent = RootAgent("丙", "见习")
+        agent.register("echo", "见习", lambda p: dict(p))
+        params = {"x": 1}
+        agent.execute("echo", params)
+        params["x"] = 999  # 调用方事后改原对象
+        self.assertEqual(agent.audit()[0]["params"], {"x": 1})
+
+    def test_audit_snapshot_is_deep(self):
+        agent = RootAgent("丁", "见习")
+        agent.register("echo", "见习", lambda p: p)
+        agent.execute("echo", {"k": "v"})
+        digest_before = agent.digest()
+        snapshot = agent.audit()
+        snapshot[0]["params"]["k"] = "篡改"
+        self.assertEqual(agent.audit()[0]["params"], {"k": "v"})
+        self.assertEqual(agent.digest(), digest_before)
+
+
 if __name__ == "__main__":
     unittest.main()

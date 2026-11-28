@@ -15,3 +15,7 @@
 ```bash
 python3 -m unittest discover -s . -p "test_*.py"
 ```
+
+## 注册制与审计账目契约（2026-11-29 增补）
+- 同名任务重复注册即拒，不静默覆盖（堵越权降级通道）。
+- execute 入账与 audit() 输出均为深快照：params/result 逐层复制，外部改动不回渗账目。

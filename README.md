@@ -48,6 +48,16 @@ python tools/zongyuan_root_agent.py digest audit.json
 python tools/zongyuan_root_agent.py replay audit.json
 ```
 
+## MCP 门面
+
+内核随长随开放：`mcp_server/` 提供 stdio 门面，八件工具——`register_task`（注册任务，内建处理函数表选用）、`execute`（执行）、`audit`（审计簿）、`replay`（重放）、`digest`（摘要）、`stats`（清点）、`builtins`（内建清单）、`describe`（自述）。
+
+```bash
+python run_mcp_server.py   # 一键启动 stdio MCP 服务器
+```
+
+门面依赖 `mcp>=1.0`（仅门面需要，内核保持纯标准库）。`server.json` 登记 `io.github.tanbopiao/zongyuan-root-agent`。
+
 ## 设计约定
 
 - 纯标准库（`json`/`hashlib`），无第三方依赖，无网络服务。

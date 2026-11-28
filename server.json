@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/zongyuan-root-agent",
+  "title": "Zongyuan Root Agent",
+  "description": "Authorized execution agent kernel as an MCP server: registry-based task admission with duplicate-registration rejection against privilege downgrading, level-based authorization with overreach refusal, append-only audit ledger recorded by value with deep read-only snapshots, bitwise replay of execution history, and SHA-256 tamper-evident digests.",
+  "repository": {
+    "url": "https://github.com/tanbopiao/zongyuan-root-agent",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "transport": {
+    "type": "stdio"
+  }
+}

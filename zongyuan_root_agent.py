@@ -6,6 +6,8 @@
 重放核验（从审计簿重放执行史，逐位一致）、摘要（SHA-256，一字被改必现形）。
 
 # 生长记录 2026-11-28：内核 v0.1 落地，五域回归全绿
+# 生长记录 2026-11-29：register 重复注册即拒（越权降级破口）；
+#                      execute/audit 改深快照（账目回渗伪造破口）；新增 MCP 门面
 """
 
 import hashlib
@@ -21,6 +23,15 @@ class AgentError(ValueError):
 
 def _canonical(obj):
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def _snapshot(obj):
+    """深快照：dict/list 逐层复制，外部改动不回渗账目。"""
+    if isinstance(obj, dict):
+        return {k: _snapshot(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_snapshot(v) for v in obj]
+    return obj
 
 
 class RootAgent:
@@ -42,6 +53,8 @@ class RootAgent:
             raise AgentError(f"注册级别不在册：{min_level}")
         if not callable(handler):
             raise AgentError("处理函数须可调用")
+        if task_name in self._registry:
+            raise AgentError(f"任务已注册，重复注册即拒：{task_name}")
         self._registry[task_name] = (min_level, handler)
 
     def _authorized(self, task_name):
@@ -68,15 +81,15 @@ class RootAgent:
             "clock": self._clock,
             "agent": self.name,
             "task": task_name,
-            "params": params,
-            "result": result,
+            "params": _snapshot(params),
+            "result": _snapshot(result),
         })
         return result
 
     # ---- 审计域 ----
     def audit(self):
         """审计簿只读视图：逐条拷贝，外界改不动账。"""
-        return [dict(entry) for entry in self._audit]
+        return [{k: _snapshot(v) for k, v in entry.items()} for entry in self._audit]
 
     # ---- 重放域 ----
     def replay(self):
