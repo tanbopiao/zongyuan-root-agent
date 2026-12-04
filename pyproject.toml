@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zongyuan-root-agent"
+version = "0.2.0"
+description = "Authorized execution agent MCP: task registry, level-based authorization, audit ledger, replay"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "tanbopiao" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.huodouai.com"
+Repository = "https://github.com/tanbopiao/zongyuan-root-agent"
+
+[tool.setuptools]
+py-modules = ["zongyuan_root_agent", "run_mcp_server"]
+
+[tool.setuptools.packages.find]
+include = ["mcp_server*"]
