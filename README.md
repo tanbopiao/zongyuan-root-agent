@@ -2,7 +2,7 @@
 
 受权执行代理内核：任务在册、授权分级、执行留痕、重放可验，纯标准库。
 
-｜元枢体系 YUANSHU
+｜火斗云智AIOS
 
 ## 定名语义
 
@@ -79,7 +79,7 @@ MIT。仓库：<https://github.com/tanbopiao/zongyuan-root-agent>
 
 <!-- ECOSYSTEM:START -->
 ---
-**生态导航**：本作品属于 [元枢工具货架](https://github.com/tanbopiao)（21 件 MCP，自动聚合）。
+**生态导航**：本作品属于 [火斗云智AIOS工具货架](https://github.com/tanbopiao)（21 件 MCP，自动聚合）。
 同门：[tanze](https://github.com/tanbopiao/tanze)（深研） · [pialuo](https://github.com/tanbopiao/pialuo)（网页提取） · [wengu](https://github.com/tanbopiao/wengu)（跨会话记忆） · [jiwei](https://github.com/tanbopiao/jiwei)（像素特效） · [constraint-runtime](https://github.com/tanbopiao/constraint-runtime)（约束治理） · [agent-eval-engine](https://github.com/tanbopiao/agent-eval-engine)（可验证评测） · [全部作品](https://github.com/tanbopiao)
 <!-- ECOSYSTEM:END -->
 
@@ -88,10 +88,10 @@ MIT。仓库：<https://github.com/tanbopiao/zongyuan-root-agent>
 ---
 
 <p align="center">
-  🌐 <a href="https://www.huodouai.com">火斗云智 AIOS · 官网</a> ｜
+  🌐 <a href="https://www.huodouai.com">火斗云智AIOS · 官网</a> ｜
   🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope</a> ｜
   🧭 <a href="https://github.com/tanbopiao#从这里开始--start-here">更多作品 · 门面导航</a>
 </p>
 
-<p align="center"><sub>Portal links auto-appended · 只增不覆盖 · Powered by YUANSHU</sub></p>
+<p align="center"><sub>Portal links auto-appended · 只增不覆盖 · Powered by 火斗云智AIOS</sub></p>
 <!-- PORTAL:END -->
